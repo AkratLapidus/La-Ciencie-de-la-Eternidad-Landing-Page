@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Ciencia de la Eternidad — Ebook Gratis | Akrat Lapidus</title>
+<meta name="description" content="Consigue gratis el ebook de ciencia ficción La Ciencia de la Eternidad, de Akrat Lapidus. Tres relatos conectados que abarcan desde 1969 hasta la colonización de Urano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --accent: #00ffaa;
+    --accent-dim: #00ffaa33;
+    --accent-glow: #00ffaa88;
+    --bg-deep: #050a08;
+    --bg-card: #0a1410;
+    --bg-input: #0d1a14;
+    --text-primary: #e0f0e8;
+    --text-secondary: #7a9a8a;
+    --text-dim: #3a5a4a;
+    --border: #1a2e24;
+    --danger: #ff4444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── Animated background ── */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--accent-dim) 1px, transparent 1px),
+      linear-gradient(90deg, var(--accent-dim) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.15;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(80px, 80px); }
+  }
+
+  .bg-radial {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, var(--accent-dim) 0%, transparent 60%);
+  }
+
+  /* ── Scanline overlay ── */
+  .scanlines {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px
+    );
+  }
+
+  /* ── Main container ── */
+  .container {
+    position: relative; z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    animation: fadeIn 1s ease-out;
+  }
+
+  .header-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.7;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .header-tag::before { content: '[ '; }
+  .header-tag::after { content: ' ]'; }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+    text-shadow: 0 0 40px var(--accent-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-top: 0.75rem;
+  }
+
+  /* ── Hook section ── */
+  .hook {
+    border-left: 2px solid var(--accent);
+    padding: 1.5rem 2rem;
+    margin: 2.5rem 0;
+    background: linear-gradient(90deg, var(--accent-dim), transparent 70%);
+    border-radius: 0 4px 4px 0;
+    animation: fadeSlideIn 1s ease-out 0.3s both;
+  }
+
+  .hook p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+
+  .hook em {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ── Story cards ── */
+  .stories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0;
+    animation: fadeSlideIn 1s ease-out 0.5s both;
+  }
+
+  .story-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .story-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .story-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .story-card:hover::before { opacity: 1; }
+
+  .story-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .story-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .story-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .story-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 0.75rem;
+    display: block;
+  }
+
+  /* ── Form section ── */
+  .form-section {
+    margin: 3rem 0;
+    animation: fadeSlideIn 1s ease-out 0.7s both;
+  }
+
+  .form-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+
+  .form-wrapper::before {
+    content: '';
+    position: absolute; top: -1px; left: 2rem; right: 2rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .form-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input[type="text"],
+  .form-group input[type="email"] {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+  }
+
+  .form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+
+  .form-group input::placeholder {
+    color: var(--text-dim);
+  }
+
+  /* ── Checkbox ── */
+  .checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    cursor: pointer;
+  }
+
+  .checkbox-group input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    min-width: 20px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg-input);
+    cursor: pointer;
+    position: relative;
+    margin-top: 2px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .checkbox-group input[type="checkbox"]:checked {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .checkbox-group input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--bg-deep);
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  .checkbox-group span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── Submit button ── */
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s, box-shadow 0.3s;
+  }
+
+  .submit-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--accent);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+
+  .submit-btn:hover::before {
+    transform: translateY(0);
+  }
+
+  .submit-btn:hover {
+    color: var(--bg-deep);
+    box-shadow: 0 0 25px var(--accent-dim);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .submit-btn:disabled:hover::before {
+    transform: translateY(100%);
+  }
+
+  .submit-btn:disabled:hover {
+    color: var(--accent);
+    box-shadow: none;
+  }
+
+  /* ── Success state ── */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .form-success.active {
+    display: block;
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .form-success .check-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .form-success h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .form-success p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    animation: fadeSlideIn 1s ease-out 0.9s both;
+  }
+
+  .footer p {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-weight: 300;
+  }
+
+  .footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer a:hover {
+    color: var(--accent);
+  }
+
+  .footer .author-note {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .container { padding: 1.5rem 1rem 3rem; }
+    .hook { padding: 1rem 1.25rem; }
+    .form-wrapper { padding: 1.75rem 1.25rem; }
+    .stories { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-radial"></div>
+<div class="scanlines"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <span class="header-tag">Oferta limitada — Ebook gratuito</span>
+    <h1>LA CIENCIA<br>DE LA ETERNIDAD</h1>
+    <p class="subtitle">Tres relatos de ciencia ficción · Akrat Lapidus</p>
+  </header>
+
+  <!-- Hook -->
+  <div class="hook">
+    <p>Un hombre entra en el metro de Nueva York. Sabe que en menos de un minuto, la mitad de los pasajeros van a morir. Y <em>no va a hacer nada para impedirlo</em>.</p>
+    <p style="margin-top: 1rem;">Tres relatos conectados que abarcan desde 1969 hasta un futuro donde la humanidad ha colonizado Urano. Un secreto legado por un moribundo. Un genocidio a escala global. Y una civilización que, siglos después, no sabe si el precio mereció la pena.</p>
+  </div>
+
+  <!-- Stories -->
+  <div class="stories">
+    <div class="story-card">
+      <div class="story-number">RELATO 01</div>
+      <div class="story-title">PARADIGMA 2000</div>
+      <p class="story-desc">Un anciano revela a su hijo la existencia de una red global que prepara un salto evolutivo para toda la humanidad.</p>
+      <span class="story-period">Suiza, 1969 → Siglo XXII</span>
+    </div>
+    <div class="story-card">
+      <div class="story-number">RELATO 02</div>
+      <div class="story-title">HOLOCAUSTO</div>
+      <p class="story-desc">Alguien ha decidido que seis mil millones de personas son demasiadas. La cuenta atrás ha comenzado.</p>
+      <span class="story-period">Nueva York, 2002</span>
+    </div>
+    <div class="story-card">
+      <div class="story-number">RELATO 03</div>
+      <div class="story-title">ESTRELLA ROJA</div>
+      <p class="story-desc">Siglos después, la humanidad habita otros mundos. Pero colonizar el espacio no ha respondido las preguntas que importan.</p>
+      <span class="story-period">Urano → Tierra · Futuro lejano</span>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="form-section">
+    <div class="form-wrapper">
+
+      <div class="form-header">
+        <h2>CONSIGUE TU COPIA GRATIS</h2>
+        <p>Rellena el formulario y recibirás el ebook en tu correo. Solo te pido a cambio que dejes tu opinión honesta en Amazon.</p>
+      </div>
+
+      <!-- ⚠️ CAMBIAR la action por tu endpoint de Formspree: https://formspree.io/f/TU_ID -->
+      <form id="ebookForm" action="https://formspree.io/f/mdapzdod" method="POST">
+
+        <div class="form-group">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+        </div>
+
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+        <label class="checkbox-group">
+          <input type="checkbox" id="commitment" name="commitment" required>
+          <span>Me comprometo a leer el ebook y dejar mi opinión honesta en Amazon. Entiendo que cada reseña ayuda a que un libro independiente llegue a más lectores.</span>
+        </label>
+
+        <button type="submit" class="submit-btn" id="submitBtn" disabled>
+          Enviar y recibir ebook
+        </button>
+      </form>
+
+      <div class="form-success" id="successMsg">
+        <span class="check-icon">✓</span>
+        <h3>TRANSMISIÓN RECIBIDA</h3>
+        <p>Revisa tu bandeja de entrada (y spam, por si acaso). Recibirás el ebook en las próximas horas. Cuando lo leas, tu opinión en Amazon marcará la diferencia.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="author-note">Cada reseña es lo que decide si Amazon muestra un libro independiente a más gente o lo entierra para siempre. Tu opinión, literalmente, marca la diferencia.</p>
+    <p>© 2025 Akrat Lapidus · <a href="https://www.amazon.es/dp/B0GL2HWZV8" target="_blank">Ver en Amazon</a></p>
+  </footer>
+
+</div>
+
+<script>
+  // Enable submit only when checkbox is checked
+  const checkbox = document.getElementById('commitment');
+  const submitBtn = document.getElementById('submitBtn');
+
+  checkbox.addEventListener('change', () => {
+    submitBtn.disabled = !checkbox.checked;
+  });
+
+  // Handle form submission
+  const form = document.getElementById('ebookForm');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'ENVIANDO...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.style.display = 'none';
+        document.querySelector('.form-header').style.display = 'none';
+        successMsg.classList.add('active');
+      } else {
+        throw new Error('Error en el envío');
+      }
+    } catch (err) {
+      submitBtn.textContent = 'ERROR — INTÉNTALO DE NUEVO';
+      submitBtn.disabled = false;
+      setTimeout(() => {
+        submitBtn.textContent = 'ENVIAR Y RECIBIR EBOOK';
+      }, 3000);
+    }
+  });
+</script>
+
+</body>
+</html>
